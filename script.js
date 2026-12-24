@@ -54,9 +54,6 @@
       swSteps: 104,
       swIters: 10,
       requiresWarning: true,
-      warningTitle: 'Cảnh báo nguy hiểm: Chế độ 4K – Ultra HD',
-      warningBody:
-        'Chế độ này đẩy độ phân giải Volume Shader lên 3840 × 2160 với Bậc Mandelbulb 6.3 (240 bước raymarch). GPU, VRAM và nhiệt độ thiết bị có thể tăng đột biến, gây giật lag nặng hoặc sập trình duyệt/driver trên máy yếu hoặc thiết bị di động.',
     },
     '8k': {
       id: '8k',
@@ -74,9 +71,63 @@
       swSteps: 112,
       swIters: 12,
       requiresWarning: true,
-      warningTitle: 'Cảnh báo cực kỳ nguy hiểm: Chế độ 8K – Ultra HD',
-      warningBody:
-        'Chế độ nặng nhất (7680 × 4320, Bậc Mandelbulb 8.0, 320 bước raymarch). Mức tiêu thụ GPU và VRAM cực cao, có nguy cơ treo cứng hệ thống, quá nhiệt GPU hoặc mất ngữ cảnh WebGL ngay lập tức. Chỉ tiếp tục nếu bạn chấp nhận rủi ro.',
+    },
+  };
+
+  const I18N = {
+    vi: {
+      langLabel: 'Chọn ngôn ngữ',
+      canvasLabel: 'Mô hình 3D Mandelbulb Volume Shader',
+      panelLabel: 'Bảng điều khiển',
+      modeLabel: 'Chọn chế độ độ phân giải',
+      fallback: 'Trình duyệt không hỗ trợ WebGL 2. Hãy dùng Chrome, Edge, Firefox hoặc Safari phiên bản mới nhất.',
+      cancel: 'Hủy',
+      confirm: (s) => `Xác nhận (giữ ${s}s)`,
+      hint: 'Nhấn và giữ nút Xác nhận liên tục 60 giây. Nếu thả tay ra, bộ đếm tự động quay về 60 giây.',
+      reset: 'Đã thả tay sớm — bộ đếm đã đặt lại về 60 giây. Hãy nhấn giữ liên tục.',
+      holding: (s) => `Đang giữ xác nhận… còn ${s} giây. Đừng thả tay.`,
+      power: (p) => `Bậc Mandelbulb ${p}`,
+      steps: (n) => `${n} bước raymarch`,
+      warn: {
+        '4k': ['Cảnh báo nguy hiểm: Chế độ 4K – Ultra HD', 'Chế độ này đẩy độ phân giải Volume Shader lên 3840 × 2160 với Bậc Mandelbulb 6.3 (240 bước raymarch). GPU, VRAM và nhiệt độ thiết bị có thể tăng đột biến, gây giật lag nặng hoặc sập trình duyệt/driver trên máy yếu hoặc thiết bị di động.'],
+        '8k': ['Cảnh báo cực kỳ nguy hiểm: Chế độ 8K – Ultra HD', 'Chế độ nặng nhất (7680 × 4320, Bậc Mandelbulb 8.0, 320 bước raymarch). Mức tiêu thụ GPU và VRAM cực cao, có nguy cơ treo cứng hệ thống, quá nhiệt GPU hoặc mất ngữ cảnh WebGL ngay lập tức. Chỉ tiếp tục nếu bạn chấp nhận rủi ro.'],
+      },
+    },
+    en: {
+      langLabel: 'Choose a language',
+      canvasLabel: '3D Mandelbulb volume shader',
+      panelLabel: 'Control panel',
+      modeLabel: 'Choose a resolution mode',
+      fallback: 'This browser does not support WebGL 2. Use the latest version of Chrome, Edge, Firefox or Safari.',
+      cancel: 'Cancel',
+      confirm: (s) => `Confirm (hold ${s}s)`,
+      hint: 'Press and hold Confirm for 60 seconds. If you let go, the countdown returns to 60 seconds.',
+      reset: 'Released too early — the countdown is back to 60 seconds. Hold without letting go.',
+      holding: (s) => `Holding… ${s} seconds left. Don’t let go.`,
+      power: (p) => `Mandelbulb power ${p}`,
+      steps: (n) => `${n} raymarch steps`,
+      warn: {
+        '4k': ['Danger: 4K – Ultra HD mode', 'This mode raises the volume shader to 3840 × 2160 at Mandelbulb power 6.3 (240 raymarch steps). GPU load, VRAM use and temperature can spike, causing severe lag or a browser or driver crash on weak or mobile devices.'],
+        '8k': ['Extreme danger: 8K – Ultra HD mode', 'The heaviest mode (7680 × 4320, Mandelbulb power 8.0, 320 raymarch steps). GPU and VRAM use is extremely high, with a risk of a system freeze, GPU overheating or immediate loss of the WebGL context. Continue only if you accept the risk.'],
+      },
+    },
+    zh: {
+      langLabel: '选择语言',
+      canvasLabel: 'Mandelbulb 三维体积着色器',
+      panelLabel: '控制面板',
+      modeLabel: '选择分辨率模式',
+      fallback: '此浏览器不支持 WebGL 2。请使用最新版的 Chrome、Edge、Firefox 或 Safari。',
+      cancel: '取消',
+      confirm: (s) => `确认(按住 ${s} 秒)`,
+      hint: '请持续按住“确认”按钮 60 秒。松手后倒计时将重置为 60 秒。',
+      reset: '松手过早,倒计时已重置为 60 秒。请持续按住。',
+      holding: (s) => `正在确认… 还剩 ${s} 秒,请勿松手。`,
+      power: (p) => `Mandelbulb 阶数 ${p}`,
+      steps: (n) => `${n} 步光线步进`,
+      warn: {
+        '4k': ['危险警告:4K – Ultra HD 模式', '此模式会将体积着色器提升到 3840 × 2160、Mandelbulb 阶数 6.3(240 步光线步进)。GPU 负载、显存占用和设备温度可能急剧上升,在性能较弱的设备或手机上会导致严重卡顿,甚至浏览器或驱动崩溃。'],
+        '8k': ['极度危险:8K – Ultra HD 模式', '最高负载模式(7680 × 4320、Mandelbulb 阶数 8.0、320 步光线步进)。GPU 和显存占用极高,可能导致系统死机、GPU 过热或 WebGL 上下文立即丢失。请仅在接受风险的情况下继续。'],
+      },
     },
   };
 
@@ -364,10 +415,6 @@ void main() {
 
   const canvas = document.getElementById('shader-canvas');
   const fallbackBox = document.getElementById('fallback-box');
-  const btnAutoRotate = document.getElementById('btn-autorotate');
-  const btnFullscreen = document.getElementById('btn-fullscreen');
-  const metaPower = document.getElementById('meta-power');
-  const metaRes = document.getElementById('meta-res');
   const modeButtons = Array.from(document.querySelectorAll('.mode-btn'));
 
   const statFps = document.getElementById('stat-fps');
@@ -413,6 +460,26 @@ void main() {
   const btnConfirm = document.getElementById('btn-confirm-hold');
   const btnConfirmFill = document.getElementById('btn-confirm-fill');
   const btnConfirmLabel = document.getElementById('btn-confirm-label');
+
+  const langButtons = Array.from(document.querySelectorAll('.lang-btn'));
+  let lang = 'vi';
+  let pendingModeId = null;
+  const t = () => I18N[lang];
+
+  function setLang(next) {
+    lang = I18N[next] ? next : 'vi';
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+    document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t()[el.dataset.i18n]; });
+    document.querySelectorAll('[data-i18n-aria]').forEach((el) => el.setAttribute('aria-label', t()[el.dataset.i18nAria]));
+    langButtons.forEach((btn) => btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang)));
+    try { localStorage.setItem('lang', lang); } catch {}
+    if (pendingModeId) openDangerModal(pendingModeId);
+  }
+
+  langButtons.forEach((btn) => btn.addEventListener('click', () => setLang(btn.dataset.lang)));
+  let savedLang = 'vi';
+  try { savedLang = localStorage.getItem('lang') || 'vi'; } catch {}
+  setLang(savedLang);
 
   const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' });
   if (!gl) {
@@ -470,7 +537,6 @@ void main() {
 
   let currentMode = MODES['1080p'];
   let currentPower = currentMode.power;
-  let autoRotate = true;
   let zoom = 4.35;
   let rotation = mulQ(axisQ(0, 0, 1, 0.14), mulQ(axisQ(1, 0, 0, 0.24), axisQ(0, 1, 0, -0.34)));
   const mat3 = new Float32Array(9);
@@ -507,8 +573,6 @@ void main() {
     currentMode = MODES[modeId] || MODES['1080p'];
     document.body.dataset.mode = currentMode.id;
     document.body.dataset.power = currentMode.power.toFixed(1);
-    metaPower.textContent = 'Bậc ' + currentMode.power.toFixed(1);
-    metaRes.textContent = currentMode.resText;
     modeButtons.forEach((btn) => {
       const active = btn.dataset.modeId === currentMode.id;
       btn.classList.toggle('is-active', active);
@@ -518,7 +582,6 @@ void main() {
     resetStats();
   }
 
-  let pendingModeId = null;
   let holdActive = false;
   let holdStartAt = 0;
   let holdRaf = 0;
@@ -527,7 +590,7 @@ void main() {
     const clamped = Math.max(0, Math.min(1, progress));
     holdFill.style.transform = `scaleX(${clamped})`;
     btnConfirmFill.style.transform = `scaleX(${clamped})`;
-    btnConfirmLabel.textContent = `Xác nhận (giữ ${(Math.max(0, remainingMs) / 1000).toFixed(1)}s)`;
+    btnConfirmLabel.textContent = t().confirm((Math.max(0, remainingMs) / 1000).toFixed(1));
     holdStatus.textContent = message;
     holdStatus.classList.toggle('is-reset', Boolean(isReset));
   }
@@ -535,20 +598,17 @@ void main() {
   function resetHold(releasedEarly) {
     holdActive = false;
     cancelAnimationFrame(holdRaf);
-    const msg = releasedEarly
-      ? 'Đã thả tay sớm — bộ đếm đã tự động đặt lại về 60 giây. Hãy nhấn giữ liên tục.'
-      : 'Nhấn và giữ nút Xác nhận liên tục 60 giây. Nếu thả tay ra, bộ đếm tự động quay về 60 giây.';
+    const msg = releasedEarly ? t().reset : t().hint;
     setHoldUI(0, HOLD_DURATION_MS, msg, releasedEarly);
   }
 
   function openDangerModal(modeId) {
     pendingModeId = modeId;
     const mode = MODES[modeId];
-    dangerTitle.textContent = mode.warningTitle;
-    dangerDesc.textContent = mode.warningBody;
+    [dangerTitle.textContent, dangerDesc.textContent] = t().warn[modeId];
     dangerSpecRes.textContent = mode.resText;
-    dangerSpecPower.textContent = 'Bậc Mandelbulb ' + mode.power.toFixed(1);
-    dangerSpecSteps.textContent = mode.steps + ' bước raymarch';
+    dangerSpecPower.textContent = t().power(mode.power.toFixed(1));
+    dangerSpecSteps.textContent = t().steps(mode.steps);
     resetHold(false);
     backdrop.hidden = false;
   }
@@ -568,7 +628,7 @@ void main() {
     setHoldUI(
       progress,
       remaining,
-      `Đang giữ xác nhận… còn ${(remaining / 1000).toFixed(1)} giây. Đừng thả tay.`,
+      t().holding((remaining / 1000).toFixed(1)),
       false
     );
     if (elapsed >= HOLD_DURATION_MS) {
@@ -619,20 +679,6 @@ void main() {
       if (MODES[id].requiresWarning) openDangerModal(id);
       else applyMode(id);
     });
-  });
-
-  btnAutoRotate.addEventListener('click', () => {
-    autoRotate = !autoRotate;
-    btnAutoRotate.classList.toggle('is-active', autoRotate);
-    btnAutoRotate.setAttribute('aria-pressed', autoRotate ? 'true' : 'false');
-  });
-
-  btnFullscreen.addEventListener('click', () => {
-    if (!document.fullscreenElement) {
-      document.documentElement.requestFullscreen?.().catch(() => {});
-    } else {
-      document.exitFullscreen?.().catch(() => {});
-    }
   });
 
   canvas.addEventListener('pointerdown', (e) => {
@@ -688,7 +734,7 @@ void main() {
         rotation = mulQ(axisQ(0, 1, 0, velX), mulQ(axisQ(1, 0, 0, velY), rotation));
         velX *= 0.9;
         velY *= 0.9;
-      } else if (autoRotate) {
+      } else {
         rotation = mulQ(axisQ(0, 1, 0, -0.28 * dt), rotation);
       }
     }

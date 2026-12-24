@@ -11,37 +11,32 @@
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body data-mode="1080p" data-power="3.0">
-  <canvas id="shader-canvas" aria-label="Mô hình 3D Mandelbulb Volume Shader"></canvas>
+  <canvas id="shader-canvas" data-i18n-aria="canvasLabel"></canvas>
 
-  <aside class="panel" aria-label="Bảng điều khiển">
+  <aside class="panel" data-i18n-aria="panelLabel">
     <h1 class="brand-title">GPU Volume Shader BM</h1>
 
     <div class="perf-stats">
       <span class="stat-main"><strong id="stat-fps">--</strong>FPS</span>
-      <span><strong id="stat-ms">--</strong>ms mỗi khung hình</span>
+      <span><strong id="stat-ms">--</strong>ms</span>
     </div>
 
-    <div class="mode-bar" role="group" aria-label="Chọn chế độ độ phân giải">
+    <div class="mode-bar" role="group" data-i18n-aria="modeLabel">
       <button type="button" class="mode-btn is-active" data-mode-id="1080p" aria-pressed="true"><b>1080p</b><small>Full HD</small></button>
       <button type="button" class="mode-btn" data-mode-id="1440p" aria-pressed="false"><b>1440p</b><small>2K QHD</small></button>
       <button type="button" class="mode-btn" data-mode-id="4k" aria-pressed="false"><b>4K</b><small>Ultra HD</small></button>
       <button type="button" class="mode-btn" data-mode-id="8k" aria-pressed="false"><b>8K</b><small>Ultra HD</small></button>
     </div>
 
-    <div class="top-actions">
-      <button type="button" id="btn-autorotate" class="icon-btn is-active" aria-pressed="true" aria-label="Bật hoặc tắt tự động xoay trái">Tự xoay trái</button>
-      <button type="button" id="btn-fullscreen" class="icon-btn" aria-label="Bật hoặc tắt toàn màn hình">Toàn màn hình</button>
+    <div class="lang-bar" role="group" data-i18n-aria="langLabel">
+      <button type="button" class="lang-btn" data-lang="vi" lang="vi">Tiếng Việt</button>
+      <button type="button" class="lang-btn" data-lang="en" lang="en">English</button>
+      <button type="button" class="lang-btn" data-lang="zh" lang="zh-CN">中文</button>
     </div>
   </aside>
 
-  <div class="meta-line" aria-live="polite">
-    <span id="meta-power">Bậc 3.0</span>
-    <span id="meta-res">1920 × 1080</span>
-    <span>Kéo để xoay 360°</span>
-  </div>
-
   <div id="fallback-box" class="fallback-box" hidden>
-    <p>Trình duyệt không hỗ trợ WebGL 2. Hãy dùng Chrome, Edge, Firefox hoặc Safari phiên bản mới nhất.</p>
+    <p data-i18n="fallback">Trình duyệt không hỗ trợ WebGL 2. Hãy dùng Chrome, Edge, Firefox hoặc Safari phiên bản mới nhất.</p>
   </div>
 
   <div id="danger-backdrop" class="modal-backdrop" hidden>
@@ -67,7 +62,7 @@
       </div>
 
       <div class="modal-actions">
-        <button type="button" id="btn-cancel" class="btn-cancel">Hủy</button>
+        <button type="button" id="btn-cancel" class="btn-cancel" data-i18n="cancel">Hủy</button>
         <button type="button" id="btn-confirm-hold" class="btn-confirm">
           <span class="btn-confirm-fill" id="btn-confirm-fill" aria-hidden="true"></span>
           <span class="btn-confirm-label" id="btn-confirm-label">Xác nhận (giữ 60.0s)</span>
