@@ -26,12 +26,16 @@
   </header>
 
   <main class="hud-bottom" aria-label="Bảng điều khiển độ phân giải và bậc Mandelbulb">
-    <div class="meta-line" aria-live="polite">
+    <div class="meta-line">
+      <span id="meta-fps" class="meta-fps">-- FPS</span>
+      <span class="sep" aria-hidden="true">·</span>
+      <span id="meta-ms">-- ms</span>
+      <span class="sep" aria-hidden="true">·</span>
       <span id="meta-power">Bậc 3.0</span>
       <span class="sep" aria-hidden="true">·</span>
       <span id="meta-res">1920 × 1080</span>
-      <span class="sep" aria-hidden="true">·</span>
-      <span>Kéo để xoay 360°</span>
+      <span class="sep hide-mobile" aria-hidden="true">·</span>
+      <span class="hide-mobile">Kéo để xoay 360°</span>
     </div>
 
     <div class="mode-bar" role="group" aria-label="Chọn chế độ độ phân giải">

@@ -140,6 +140,11 @@ body {
   color: rgba(255, 255, 255, 0.35);
 }
 
+.meta-fps {
+  color: #34d399;
+  font-weight: 600;
+}
+
 .mode-bar {
   display: flex;
   align-items: center;
@@ -382,5 +387,9 @@ body {
 
   .modal-actions {
     grid-template-columns: 1fr;
+  }
+
+  .hide-mobile {
+    display: none;
   }
 }
