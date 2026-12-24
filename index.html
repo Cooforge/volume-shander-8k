@@ -14,7 +14,13 @@
   <canvas id="shader-canvas" aria-label="Mô hình 3D Mandelbulb Volume Shader"></canvas>
 
   <header class="hud-top">
-    <h1 class="brand-title">GPU Volume Shader BM</h1>
+    <div class="brand">
+      <h1 class="brand-title">GPU Volume Shader BM</h1>
+      <div class="perf-stats">
+        <span><strong id="stat-fps">--</strong>FPS</span>
+        <span><strong id="stat-ms">--</strong>ms</span>
+      </div>
+    </div>
     <div class="top-actions">
       <button type="button" id="btn-autorotate" class="icon-btn is-active" aria-pressed="true" aria-label="Bật hoặc tắt tự động xoay trái">
         Tự xoay trái
@@ -26,16 +32,12 @@
   </header>
 
   <main class="hud-bottom" aria-label="Bảng điều khiển độ phân giải và bậc Mandelbulb">
-    <div class="meta-line">
-      <span id="meta-fps" class="meta-fps">-- FPS</span>
-      <span class="sep" aria-hidden="true">·</span>
-      <span id="meta-ms">-- ms</span>
-      <span class="sep" aria-hidden="true">·</span>
+    <div class="meta-line" aria-live="polite">
       <span id="meta-power">Bậc 3.0</span>
       <span class="sep" aria-hidden="true">·</span>
       <span id="meta-res">1920 × 1080</span>
-      <span class="sep hide-mobile" aria-hidden="true">·</span>
-      <span class="hide-mobile">Kéo để xoay 360°</span>
+      <span class="sep" aria-hidden="true">·</span>
+      <span>Kéo để xoay 360°</span>
     </div>
 
     <div class="mode-bar" role="group" aria-label="Chọn chế độ độ phân giải">

@@ -366,11 +366,40 @@ void main() {
   const fallbackBox = document.getElementById('fallback-box');
   const btnAutoRotate = document.getElementById('btn-autorotate');
   const btnFullscreen = document.getElementById('btn-fullscreen');
-  const metaFps = document.getElementById('meta-fps');
-  const metaMs = document.getElementById('meta-ms');
   const metaPower = document.getElementById('meta-power');
   const metaRes = document.getElementById('meta-res');
   const modeButtons = Array.from(document.querySelectorAll('.mode-btn'));
+
+  const statFps = document.getElementById('stat-fps');
+  const statMs = document.getElementById('stat-ms');
+  const STAT_INTERVAL_MS = 500;
+  let statStart = 0;
+  let statFrames = 0;
+
+  function resetStats() {
+    statStart = 0;
+    statFrames = 0;
+    statFps.textContent = '--';
+    statMs.textContent = '--';
+  }
+
+  // FPS và thời gian mỗi khung hình (ms), lấy trung bình mỗi 0,5 giây
+  function updateStats(now) {
+    if (!statStart) {
+      statStart = now;
+      return;
+    }
+    statFrames++;
+    const elapsed = now - statStart;
+    if (elapsed < STAT_INTERVAL_MS) return;
+    const ms = elapsed / statFrames;
+    const fps = 1000 / ms;
+    const lost = gl.isContextLost();
+    statFps.textContent = lost ? '--' : fps.toFixed(fps < 10 ? 1 : 0);
+    statMs.textContent = lost ? '--' : ms.toFixed(1);
+    statStart = now;
+    statFrames = 0;
+  }
 
   const backdrop = document.getElementById('danger-backdrop');
   const dangerTitle = document.getElementById('danger-title');
@@ -486,6 +515,7 @@ void main() {
       btn.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
     resizeCanvas();
+    resetStats();
   }
 
   let pendingModeId = null;
@@ -644,27 +674,14 @@ void main() {
   }, { passive: false });
 
   window.addEventListener('resize', resizeCanvas);
+  document.addEventListener('visibilitychange', resetStats);
   applyMode('1080p');
 
   let lastFrame = performance.now();
-  let statsAccumMs = 0;
-  let statsFrames = 0;
-
   function renderLoop(now) {
-    const rawDeltaMs = Math.max(0.1, now - lastFrame);
-    const dt = Math.min(0.1, rawDeltaMs / 1000);
+    updateStats(now);
+    const dt = Math.min(0.1, (now - lastFrame) / 1000);
     lastFrame = now;
-
-    statsAccumMs += Math.min(rawDeltaMs, 2000);
-    statsFrames += 1;
-    if (statsAccumMs >= 250) {
-      const avgMs = statsAccumMs / statsFrames;
-      const fps = avgMs > 0 ? Math.min(999, 1000 / avgMs) : 0;
-      if (metaFps) metaFps.textContent = Math.round(fps) + ' FPS';
-      if (metaMs) metaMs.textContent = avgMs.toFixed(1) + ' ms';
-      statsAccumMs = 0;
-      statsFrames = 0;
-    }
 
     if (pointers.size === 0) {
       if (Math.abs(velX) > 0.0001 || Math.abs(velY) > 0.0001) {
