@@ -1,20 +1,85 @@
 <!doctype html>
 <html lang="vi">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>GPU Volume Shader BM</title>
-    <meta name="description" content="Bài test hiệu năng GPU Volume Shader Mandelbulb toàn màn hình với 4 chế độ từ 1080p đến 8K, xoay 360° tự động xoay trái và cảnh báo giữ 60 giây." />
-    <meta property="og:title" content="GPU Volume Shader BM" />
-    <meta property="og:description" content="Bài test hiệu năng GPU Volume Shader Mandelbulb toàn màn hình với 4 chế độ từ 1080p đến 8K, xoay 360° tự động xoay trái và cảnh báo giữ 60 giây." />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  </head>
-  <body class="bg-black text-zinc-100 antialiased overflow-hidden">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>GPU Volume Shader BM</title>
+  <meta name="description" content="Kiểm tra hiệu năng GPU siêu nặng với Volume Shader Mandelbulb toàn màn hình." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body data-mode="1080p" data-power="3.0">
+  <canvas id="shader-canvas" aria-label="Mô hình 3D Mandelbulb Volume Shader"></canvas>
+
+  <header class="hud-top">
+    <h1 class="brand-title">GPU Volume Shader BM</h1>
+    <div class="top-actions">
+      <button type="button" id="btn-autorotate" class="icon-btn is-active" aria-pressed="true" aria-label="Bật hoặc tắt tự động xoay trái">
+        Tự xoay trái
+      </button>
+      <button type="button" id="btn-fullscreen" class="icon-btn" aria-label="Bật hoặc tắt toàn màn hình">
+        Toàn màn hình
+      </button>
+    </div>
+  </header>
+
+  <main class="hud-bottom" aria-label="Bảng điều khiển độ phân giải và bậc Mandelbulb">
+    <div class="meta-line" aria-live="polite">
+      <span id="meta-power">Bậc 3.0</span>
+      <span class="sep" aria-hidden="true">·</span>
+      <span id="meta-res">1920 × 1080</span>
+      <span class="sep" aria-hidden="true">·</span>
+      <span>Kéo để xoay 360°</span>
+    </div>
+
+    <div class="mode-bar" role="group" aria-label="Chọn chế độ độ phân giải">
+      <button type="button" class="mode-btn is-active" data-mode-id="1080p" aria-pressed="true">1080p – Full HD</button>
+      <button type="button" class="mode-btn" data-mode-id="1440p" aria-pressed="false">1440p – 2K QHD</button>
+      <button type="button" class="mode-btn is-risk" data-mode-id="4k" aria-pressed="false">4K – Ultra HD</button>
+      <button type="button" class="mode-btn is-risk is-extreme" data-mode-id="8k" aria-pressed="false">8K – Ultra HD</button>
+    </div>
+  </main>
+
+  <div id="fallback-box" class="fallback-box" hidden>
+    <p>Trình duyệt không hỗ trợ WebGL 2. Hãy dùng Chrome, Edge, Firefox hoặc Safari phiên bản mới nhất.</p>
+  </div>
+
+  <div id="danger-backdrop" class="modal-backdrop" hidden>
+    <div class="danger-modal" role="alertdialog" aria-modal="true" aria-labelledby="danger-title" aria-describedby="danger-desc">
+      <div class="danger-heading">
+        <span class="danger-symbol" aria-hidden="true">▲</span>
+        <h2 id="danger-title">Cảnh báo nguy hiểm</h2>
+      </div>
+      <p id="danger-desc" class="danger-desc"></p>
+
+      <div class="danger-specs">
+        <span id="danger-spec-res">3840 × 2160</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span id="danger-spec-power">Bậc Mandelbulb 6.3</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span id="danger-spec-steps">240 bước raymarch</span>
+      </div>
+
+      <p class="hold-hint" id="hold-status" aria-live="polite">
+        Nhấn và giữ nút Xác nhận liên tục 60 giây. Nếu thả tay ra, bộ đếm tự động quay về 60 giây.
+      </p>
+
+      <div class="hold-track" aria-hidden="true">
+        <div class="hold-fill" id="hold-fill"></div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" id="btn-cancel" class="btn-cancel">Hủy</button>
+        <button type="button" id="btn-confirm-hold" class="btn-confirm">
+          <span class="btn-confirm-fill" id="btn-confirm-fill" aria-hidden="true"></span>
+          <span class="btn-confirm-label" id="btn-confirm-label">Xác nhận (giữ 60.0s)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
 </html>
