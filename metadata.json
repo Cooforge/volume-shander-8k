@@ -1,0 +1,6 @@
+{
+  "name": "GPU Volume Shader BM",
+  "description": "Bài test hiệu năng GPU Volume Shader Mandelbulb toàn màn hình với 4 chế độ từ 1080p đến 8K, xoay 360° tự động xoay trái và cảnh báo giữ 60 giây.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
